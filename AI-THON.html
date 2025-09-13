@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adaptive Learning Platform</title>
+    <script src="AI-THON.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f4f6f9;
+            color: #333;
+        }
+
+        header {
+            background: #4A90E2;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 20px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        section {
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 5px;
+            color: #4A90E2;
+        }
+
+        input[type="file"],
+        button {
+            margin-top: 10px;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+        }
+
+        button {
+            background: #4A90E2;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #357ABD;
+        }
+
+        .progress-bar {
+            width: 100%;
+            background: #ddd;
+            border-radius: 5px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .progress {
+            width: 0%;
+            height: 20px;
+            background: #4A90E2;
+            transition: width 1s ease;
+        }
+
+        .output-box {
+            background: #f9f9f9;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Adaptive Learning Platform</h1>
+    </header>
+
+    <main>
+        <!-- Document Upload -->
+        <section>
+            <h2>Upload Study Material</h2>
+            <input type="file" id="fileInput" />
+            <button onclick="processFile()">Process Document</button>
+            <div class="output-box" id="fileOutput">No file processed yet.</div>
+        </section>
+
+        <!-- Assessment Generation -->
+        <section>
+            <h2>Generate Assessment</h2>
+            <button onclick="generateAssessment()">Generate Questions</button>
+            <div class="output-box" id="assessmentOutput">No assessment generated yet.</div>
+        </section>
+
+        <!-- Progress Analytics -->
+        <section>
+            <h2>Progress Analytics</h2>
+            <div class="progress-bar">
+                <div class="progress" id="progressBar"></div>
+            </div>
+            <button onclick="updateProgress()">Update Progress</button>
+        </section>
+
+        <!-- AI Study Recommendations -->
+        <section>
+            <h2>AI Study Recommendations</h2>
+            <button onclick="getRecommendations()">Get Recommendations</button>
+            <div class="output-box" id="recommendationOutput">No recommendations yet.</div>
+        </section>
+    </main>
+
+    <script>
+        function processFile() {
+            const fileInput = document.getElementById("fileInput");
+            const output = document.getElementById("fileOutput");
+            if (fileInput.files.length > 0) {
+                output.textContent = `File "${fileInput.files[0].name}" uploaded and processed successfully(simulation).`;
+            } else {
+                output.textContent = "Please select a file first.";
+            }
+        }
+
+        function generateAssessment() {
+            const questions = [
+                "What is the main idea of the document?",
+                "List 3 key points from the study material.",
+                "Explain one important concept in detail.",
+            ];
+            document.getElementById("assessmentOutput").innerHTML =
+                "<b>Generated Questions:</b><br>" + questions.map(q => "- " + q).join("<br>");
+        }
+
+        function updateProgress() {
+            const progress = document.getElementById("progressBar");
+            let current = parseInt(progress.style.width) || 0;
+            if (current < 100) {
+                progress.style.width = (current + 20) + "%";
+            }
+        }
+
+        function getRecommendations() {
+            const recs = [
+                "Revise Chapter 1 before moving to Chapter 2.",
+                "Practice more multiple-choice questions.",
+                "Focus on weak areas identified in past tests.",
+            ];
+            document.getElementById("recommendationOutput").innerHTML =
+                "<b>AI Recommendations:</b><br>" + recs.map(r => "- " + r).join("<br>");
+        }
+    </script>
+</body>
+
+</html>
